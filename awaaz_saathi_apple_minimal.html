@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f5f7">
+<title>Awaaz Saathi — Your voice, your world</title>
+<style>
+:root{--bg:#f5f5f7;--surface:#fff;--ink:#17181c;--muted:#737782;--line:#e6e7eb;--blue:#2463eb;--blue2:#eaf0ff;--green:#16845b;--shadow:0 14px 40px #1c29400c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.top{height:68px;padding:0 max(22px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;background:#ffffffd9;backdrop-filter:blur(18px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.4px}.brandmark{width:34px;height:34px;border-radius:11px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:17px}
+.topright{display:flex;align-items:center;gap:12px}.lang{border:1px solid var(--line);background:white;padding:8px 11px;border-radius:20px;color:var(--ink)}
+.avatar{width:32px;height:32px;border-radius:50%;background:#e9edf5;color:#45516a;display:grid;place-items:center;font-weight:700}
+.wrap{max-width:1120px;margin:auto;padding:42px 24px 70px}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--blue);font-weight:700}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-2px;margin:12px 0 12px;font-weight:700}
+.sub{font-size:17px;color:var(--muted);max-width:650px;margin:0}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;margin-top:30px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+.voicecard{padding:26px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;min-height:350px}
+.voicecard h2{font-size:22px;letter-spacing:-.5px;margin:8px 0}.voicecard p{color:var(--muted);margin:0 0 18px}
+.orb{width:132px;height:132px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#a9c5ff,#4d83f5 48%,#2053c9 100%);box-shadow:0 12px 32px #3e75e94a, inset 0 2px 12px #ffffff70;color:white;font-size:42px;margin:8px 0 14px;transition:.2s}
+.orb.listening{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 0 15px #4c7ff01c,0 12px 36px #3e75e970}}
+.status{font-size:13px;color:var(--muted);min-height:20px}
+.textask{display:flex;gap:8px;width:100%;max-width:440px;margin-top:10px}
+input,textarea,select.field{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:#fff;color:var(--ink);outline:none}
+input:focus,textarea:focus{border-color:#8aaaf7;box-shadow:0 0 0 3px #2463eb12}
+.primary{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:12px 17px;font-weight:600}
+.secondary{background:#f1f3f6;color:#30343b;border:0;border-radius:12px;padding:11px 15px;font-weight:600}
+.response{width:100%;max-width:440px;text-align:left;background:#f6f8fc;border-radius:14px;padding:13px;margin-top:13px;color:#454b57;font-size:14px;min-height:46px;white-space:pre-wrap}
+.welcome{padding:26px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#fff,#f4f7ff)}
+.welcome h2{font-size:24px;letter-spacing:-.8px;margin:10px 0}
+.welcome p{color:var(--muted);max-width:360px}
+.pill{display:inline-flex;align-items:center;gap:7px;background:#eaf7f1;color:var(--green);padding:7px 11px;border-radius:20px;font-size:12px;font-weight:600;width:max-content}
+.dot{width:7px;height:7px;background:#22a06b;border-radius:50%}
+.minirow{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.mini{background:#fff;border:1px solid var(--line);padding:12px 14px;border-radius:13px;font-size:13px;color:#515765;cursor:pointer;transition:.18s}
+.mini:hover{border-color:#9bb6f8;background:#f8faff}
+body.easy-mode{font-size:18px}
+body.easy-mode .tool,body.easy-mode .card{border-width:2px}
+body.easy-mode .sub,body.easy-mode .welcome p{font-size:18px}
+#featureMessage{min-height:18px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:42px 0 16px}.sectionhead h2{margin:0;font-size:23px;letter-spacing:-.7px}.sectionhead p{margin:4px 0 0;color:var(--muted)}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tool{padding:20px;min-height:160px;text-align:left;border:1px solid var(--line);background:white;border-radius:18px;box-shadow:var(--shadow);transition:.18s}
+.tool:hover{transform:translateY(-3px);border-color:#c5d4fb}
+.tool .ico{width:40px;height:40px;border-radius:13px;background:var(--blue2);display:grid;place-items:center;font-size:19px;margin-bottom:13px}
+.tool strong{display:block;font-size:15px}.tool span{display:block;color:var(--muted);font-size:13px;margin-top:5px}
+.workspace{margin-top:20px;padding:24px;display:none}.workspace.show{display:block}
+.workspace h3{font-size:21px;margin:0 0 5px}.workspace .hint{color:var(--muted);margin:0 0 18px;font-size:14px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}
+.out{background:#f6f8fc;border:1px solid var(--line);padding:14px;border-radius:13px;margin-top:13px;white-space:pre-wrap;color:#454b57;font-size:14px;min-height:40px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.stat{background:#f7f8fa;border-radius:13px;padding:13px}.stat small{display:block;color:var(--muted)}.stat b{font-size:20px}
+.list{padding-left:20px;color:#505866}.list li{padding:5px 0}
+.close{float:right;border:0;background:#f1f3f6;border-radius:50%;width:30px;height:30px}
+.note{font-size:12px;color:#858b96;margin-top:18px}
+footer{text-align:center;color:#9297a1;font-size:12px;padding:25px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.tools{grid-template-columns:repeat(2,1fr)}.wrap{padding:30px 16px 55px}.top{padding:0 16px}.welcome{min-height:220px}.voicecard{min-height:330px}}
+@media(max-width:390px){.tools{grid-template-columns:1fr 1fr}.tool{padding:15px}.textask{flex-direction:column}.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div class="brandmark">a</div><span>Awaaz Saathi</span></div>
+ <div class="topright"><select class="lang" id="language" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option></select><div class="avatar">A</div></div>
+</header>
+<main class="wrap">
+ <div class="kicker" id="kicker">A simpler way to get things done</div>
+ <h1 id="headline">Your world.<br> Your voice.</h1>
+ <p class="sub" id="subtitle">A friendly digital companion for everyday questions, documents, forms and small-business tasks.</p>
+ <section class="hero">
+  <div class="card voicecard">
+   <div class="kicker" id="voiceKicker">YOUR VOICE ASSISTANT</div>
+   <h2 id="voiceTitle">What can I help you with?</h2>
+   <p id="voiceDesc">Tap to speak, or type a message below.</p>
+   <button class="orb" id="mic" aria-label="Start voice input" onclick="listen()">⌁</button>
+   <div class="status" id="status">Ready when you are</div>
+   <div class="textask"><input id="question" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter')ask()"><button class="primary" onclick="ask()">Send</button></div>
+   <div class="response" id="answer">Your response will appear here.</div>
+  </div>
+  <div class="card welcome">
+   <div><div class="pill"><span class="dot"></span><span id="pillText">Made for everyone</span></div>
+    <h2 id="welcomeTitle">Technology should feel simple.</h2>
+    <p id="welcomeText">Get support in the language you’re comfortable with. No complicated menus. Just ask Saathi.</p>
+   </div>
+   <div class="minirow">
+    <button class="mini" type="button" onclick="openLanguages()">🌐 Multiple languages</button>
+    <button class="mini" type="button" onclick="goToVoice()">🎙️ Voice-first</button>
+    <button class="mini" type="button" onclick="toggleEasyMode()">♿ Easy to use</button>
+   </div>
+   <div id="featureMessage" class="note" aria-live="polite"></div>
+  </div>
+ </section>
+ <div class="sectionhead"><div><h2 id="toolsTitle">Your everyday tools</h2><p id="toolsDesc">Choose what you need help with.</p></div></div>
+ <section class="tools">
+  <button class="tool" onclick="openTool('documents')"><div class="ico">📄</div><strong>Documents</strong><span>Choose and preview a file</span></button>
+  <button class="tool" onclick="openTool('forms')"><div class="ico">✍️</div><strong>Form helper</strong><span>Organize details before filling</span></button>
+  <button class="tool" onclick="openTool('business')"><div class="ico">▤</div><strong>Shop manager</strong><span>Track sales and expenses</span></button>
+  <button class="tool" onclick="openTool('reminders')"><div class="ico">◷</div><strong>Reminders</strong><span>Keep important tasks in view</span></button>
+ </section>
+
+ <section class="card workspace" id="documents">
+  <button class="close" onclick="closeTools()">×</button><h3>Document space</h3><p class="hint">Select a file to preview its name and details. Document understanding is not connected in this demo.</p>
+  <input type="file" id="filePick" accept="image/*,.pdf,.txt">
+  <div class="out" id="fileOut">No file selected.</div>
+ </section>
+ <section class="card workspace" id="forms">
+  <button class="close" onclick="closeTools()">×</button><h3>Form helper</h3><p class="hint">Prepare and review your details before using them in a form.</p>
+  <div class="fields"><input id="fullName" placeholder="Full name"><input id="mobile" placeholder="Phone number"><input class="full" id="purpose" placeholder="What is this form for?"></div>
+  <button class="primary" onclick="reviewForm()">Review details</button><div class="out" id="formOut">Your review will appear here.</div>
+ </section>
+ <section class="card workspace" id="business">
+  <button class="close" onclick="closeTools()">×</button><h3>Shop manager</h3><p class="hint">Record sales and expenses. Your entries stay in this browser on this device.</p>
+  <div class="fields"><input id="amount" type="number" min="0" placeholder="Amount (₹)"><input id="description" placeholder="Description"></div>
+  <button class="primary" onclick="addEntry('sale')">Add sale</button><button class="secondary" onclick="addEntry('expense')">Add expense</button>
+  <div class="stats"><div class="stat"><small>Total sales</small><b id="sales">₹0</b></div><div class="stat"><small>Expenses</small><b id="expenses">₹0</b></div><div class="stat"><small>Balance</small><b id="balance">₹0</b></div></div>
+  <div class="out" id="entries">No entries yet.</div><button class="secondary" onclick="clearEntries()">Clear records</button>
+ </section>
+ <section class="card workspace" id="reminders">
+  <button class="close" onclick="closeTools()">×</button><h3>Reminders</h3><p class="hint">Save a task and date. This demo stores reminders in this browser; it does not send notifications.</p>
+  <div class="fields"><input id="remText" placeholder="What do you need to remember?"><input id="remDate" type="date"></div>
+  <button class="primary" onclick="addReminder()">Save reminder</button><div class="out" id="remOut">No reminders yet.</div>
+ </section>
+ <p class="note">Prototype notice: Voice input uses browser speech recognition when available. Responses are demo guidance, not a connected AI model. Files are previewed only; no data is uploaded.</p>
+</main>
+<footer>AWAaz SAATHI · A voice-first digital companion</footer>
+<script>
+const $=id=>document.getElementById(id);
+let entries=JSON.parse(localStorage.getItem('as_entries')||'[]');
+let reminders=JSON.parse(localStorage.getItem('as_reminders')||'[]');
+let lastReply='';
+const copy={
+ en:{kicker:'A simpler way to get things done',subtitle:'A friendly digital companion for everyday questions, documents, forms and small-business tasks.',voiceKicker:'YOUR VOICE ASSISTANT',voiceTitle:'What can I help you with?',voiceDesc:'Tap to speak, or type a message below.',ready:'Ready when you are',placeholder:'Ask me anything...',pill:'Made for everyone',welcome:'Technology should feel simple.',welcomeText:'Get support in the language you’re comfortable with. No complicated menus. Just ask Saathi.',tools:'Your everyday tools',toolsDesc:'Choose what you need help with.'},
+ hi:{kicker:'Roz ke kaam, ab aur aasaan',subtitle:'Roz ke sawaalon, documents, forms aur chhote business ke liye aapka digital saathi.',voiceKicker:'AAPKA VOICE ASSISTANT',voiceTitle:'Main aapki kya madad kar sakta hoon?',voiceDesc:'Bolne ke liye tap karein, ya neeche type karein.',ready:'Main taiyaar hoon',placeholder:'Apna sawaal poochhein...',pill:'Sabke liye bana',welcome:'Technology aasaan honi chahiye.',welcomeText:'Apni pasand ki bhasha mein madad paayein. Mushkil menus nahi. Bas Saathi se poochhein.',tools:'Aapke roz ke tools',toolsDesc:'Chunein, kis kaam mein madad chahiye.'}
+};
+function setLang(){let l=copy[$('language').value];Object.keys(l).forEach(k=>{let map={kicker:'kicker',subtitle:'subtitle',voiceKicker:'voiceKicker',voiceTitle:'voiceTitle',voiceDesc:'voiceDesc',pill:'pillText',welcome:'welcomeTitle',welcomeText:'welcomeText',tools:'toolsTitle',toolsDesc:'toolsDesc'};$(map[k]).textContent=l[k]});$('status').textContent=l.ready;$('question').placeholder=l.placeholder}
+function openLanguages(){
+ $('language').focus();
+ $('featureMessage').textContent=$('language').value==='hi'?'Upar language selector se English ya Hindi chunein.':'Choose English or Hindi from the language selector above.';
+ $('language').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function goToVoice(){
+ $('voiceTitle').scrollIntoView({behavior:'smooth',block:'center'});
+ $('featureMessage').textContent='Voice assistant is ready. Tap the blue microphone button to speak.';
+}
+function toggleEasyMode(){
+ document.body.classList.toggle('easy-mode');
+ $('featureMessage').textContent=document.body.classList.contains('easy-mode')?'Easy mode is on: text is larger and sections are easier to see.':'Easy mode is off.';
+}
+$('language').addEventListener('change',setLang);
+function respond(q){let hi=$('language').value==='hi';let s=q.toLowerCase();if(hi){if(s.includes('hello')||s.includes('hi')||s.includes('namaste'))return 'Namaste! Main Awaaz Saathi hoon. Aaj main aapki kis kaam mein madad karoon?';if(s.includes('form'))return 'Form bharne ke liye Form Helper kholein. Apni details bharein aur submit karne se pehle review karein.';if(s.includes('sale')||s.includes('business')||s.includes('dukaan'))return 'Dukaan ke hisaab ke liye Shop Manager kholein. Sale aur expense alag-alag record karein.';return 'Aapka sawaal mil gaya: “'+q+'”\nYeh abhi demo assistant hai. Real AI jawab dene ke liye AI service connect karni hogi.'}if(s.includes('hello')||s.includes('hi'))return 'Hello! I’m Awaaz Saathi. What would you like help with today?';if(s.includes('form'))return 'Open Form Helper to organize your details and review them before entering them into a form.';if(s.includes('sale')||s.includes('business')||s.includes('shop'))return 'Open Shop Manager to record sales and expenses separately and see your running balance.';return 'I received your question: “'+q+'”\nThis is a prototype response. Connect an AI service to provide real, intelligent answers.'}
+function ask(){let q=$('question').value.trim();if(!q){$('answer').textContent='Please type a question first.';return}lastReply=respond(q);$('answer').textContent=lastReply}
+function speakReply(){if(!lastReply){$('status').textContent='Ask a question first.';return}if(!('speechSynthesis'in window)){$('status').textContent='Speech playback is not supported in this browser.';return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(lastReply);u.lang=$('language').value==='hi'?'hi-IN':'en-IN';speechSynthesis.speak(u)}
+function listen(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('status').textContent='Voice input is unavailable here. Please type your question.';return}let r=new SR();r.lang=$('language').value==='hi'?'hi-IN':'en-IN';r.onstart=()=>{$('status').textContent='Listening…';$('mic').classList.add('listening')};r.onresult=e=>{$('question').value=e.results[0][0].transcript;ask()};r.onerror=e=>$('status').textContent='Microphone issue: '+e.error+'. You can type instead.';r.onend=()=>{$('mic').classList.remove('listening');if($('status').textContent==='Listening…')$('status').textContent='Ready when you are'};r.start()}
+function openTool(id){closeTools();$(id).classList.add('show');$(id).scrollIntoView({behavior:'smooth',block:'start'})}
+function closeTools(){document.querySelectorAll('.workspace').forEach(x=>x.classList.remove('show'))}
+$('filePick').addEventListener('change',e=>{let f=e.target.files[0];$('fileOut').textContent=f?`Selected: ${f.name}\nType: ${f.type||'Unknown'}\nSize: ${(f.size/1024).toFixed(1)} KB\nPreview only — automatic reading is not enabled.`:'No file selected.'});
+function reviewForm(){let n=$('fullName').value.trim(),m=$('mobile').value.trim(),p=$('purpose').value.trim();$('formOut').textContent=`Please review before using:\nName: ${n||'Not entered'}\nPhone: ${m||'Not entered'}\nPurpose: ${p||'Not entered'}`}
+function addEntry(type){let a=Number($('amount').value);if(!a||a<0){alert('Enter a valid amount.');return}entries.push({type,amount:a,desc:$('description').value.trim()||'No description'});localStorage.setItem('as_entries',JSON.stringify(entries));$('amount').value='';$('description').value='';renderEntries()}
+function renderEntries(){let s=entries.filter(x=>x.type==='sale').reduce((a,x)=>a+x.amount,0),e=entries.filter(x=>x.type==='expense').reduce((a,x)=>a+x.amount,0);$('sales').textContent='₹'+s.toFixed(2);$('expenses').textContent='₹'+e.toFixed(2);$('balance').textContent='₹'+(s-e).toFixed(2);$('entries').textContent=entries.length?entries.map(x=>(x.type==='sale'?'Sale':'Expense')+' · ₹'+x.amount+' · '+x.desc).join('\n'):'No entries yet.'}
+function clearEntries(){if(confirm('Delete all saved shop records?')){entries=[];localStorage.removeItem('as_entries');renderEntries()}}
+function addReminder(){let t=$('remText').value.trim();if(!t){alert('Enter a reminder.');return}reminders.push({text:t,date:$('remDate').value});localStorage.setItem('as_reminders',JSON.stringify(reminders));$('remText').value='';renderReminders()}
+function renderReminders(){$('remOut').textContent=reminders.length?reminders.map((x,i)=>(i+1)+'. '+x.text+(x.date?' — '+x.date:'')).join('\n'):'No reminders yet.'}
+renderEntries();renderReminders();setLang();
+</script>
+</body>
+</html>
